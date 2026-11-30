@@ -16,6 +16,8 @@ let
     neovim
     # the font everything renders in
     nerd-fonts.hack
+    yarn
+    fnm
     redis
     ngrok
     delve
@@ -30,6 +32,8 @@ let
     initContent = ''
       bindkey '^f' autosuggest-accept
 
+      eval "$(fnm env --use-on-cd --shell zsh)"
+      
       # gvm (Go version manager)
       [[ -s "$HOME/.gvm/scripts/gvm" ]] && source "$HOME/.gvm/scripts/gvm"
     '';
