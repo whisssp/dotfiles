@@ -21,6 +21,12 @@
       user = "nguyentrongnghia";
     in
     {
+      devShells.aarch64-darwin.node22 =
+      let pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+      in pkgs.mkShellNoCC {
+          packages = [ pkgs.nodejs_22 (pkgs.yarn.override { nodejs = pkgs.nodejs_22; }) ];
+      };
+
       darwinConfigurations."mac" = nix-darwin.lib.darwinSystem {
         specialArgs = { inherit user; };
         modules = [
