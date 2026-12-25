@@ -77,4 +77,10 @@ let
 
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
+
+  home.file.".claude/hooks/herdr-agent-state.sh" = {
+    source = ./claude/hooks/herdr-agent-state.sh;
+    executable = true;
+  };
+    
 }
